@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jishnu S Raj Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: left-aligned studio page. Name and one line-art fox up top, filterable work grid, short about band. */
+:root{
+  --bg:#F2F5F8; --panel:#FFFFFF; --ink:#141A24; --muted:#58626F; --line:#D9DFE6;
+  --accent:#F2B705; --accent-ink:#141A24; --tile:#FFFFFF; --m1:#8FA3B8; --m2:#51677F; --sky:#E6EEF6;
+  --font-display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F141B; --panel:#171E28; --ink:#EEF2F6; --muted:#9AA6B4; --line:#273140;
+    --tile:#1B2330; --m1:#4A5F78; --m2:#2F4058; --sky:#223045; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F141B; --panel:#171E28; --ink:#EEF2F6; --muted:#9AA6B4; --line:#273140;
+  --tile:#1B2330; --m1:#4A5F78; --m2:#2F4058; --sky:#223045; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:16px; line-height:1.6;
+  padding-block:0;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap{max-width:1080px; margin-inline:auto}
+h1,h2,h3{font-family:var(--font-display); text-wrap:balance; margin:0; line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+
+header.top{display:flex; justify-content:space-between; align-items:center; gap:16px; padding-block:20px; flex-wrap:wrap}
+.mark{font-family:var(--font-display); font-weight:700; letter-spacing:.02em}
+nav{display:flex; gap:20px; font-size:14px}
+nav a{text-decoration:none; color:var(--muted)}
+nav a:hover{color:var(--ink)}
+
+.hero{display:grid; grid-template-columns:1.3fr 1fr; gap:32px; align-items:center; padding-block:32px 56px}
+.hero > *{min-width:0}
+.eyebrow{font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600}
+.hero h1{font-size:clamp(2.6rem, 8vw, 5rem); font-weight:700; margin-block:12px 16px}
+.hero h1 span{background:linear-gradient(transparent 62%, var(--accent) 62% 92%, transparent 92%)}
+.hero p{max-width:52ch; color:var(--muted); font-size:1.08rem; margin:0 0 24px}
+.cta{display:flex; gap:12px; flex-wrap:wrap}
+.btn{display:inline-block; padding:12px 20px; border-radius:6px; font-weight:600; text-decoration:none; font-size:15px; border:2px solid var(--ink)}
+.btn.primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.btn.ghost{background:transparent; color:var(--ink)}
+.hero-art{background:var(--tile); border:1px solid var(--line); border-radius:10px; aspect-ratio:1; max-width:100%; padding:12px}
+
+.art{width:100%; height:100%; display:block; fill:none; stroke:var(--ink); stroke-width:3; stroke-linecap:round; stroke-linejoin:round}
+.art .fa{fill:var(--accent); stroke:none}
+.art .fi{fill:var(--ink); stroke:none}
+.art .f1{fill:var(--m1); stroke:none}
+.art .f2{fill:var(--m2); stroke:none}
+.art .fs{fill:var(--sky); stroke:none}
+.art .thin{stroke-width:2}
+
+section{padding-block:40px}
+.sec-head{display:flex; justify-content:space-between; align-items:end; gap:16px; flex-wrap:wrap; margin-bottom:24px}
+.sec-head h2{font-size:clamp(1.7rem, 4vw, 2.3rem)}
+.filters{display:flex; gap:8px; flex-wrap:wrap}
+.filters button{font:inherit; font-size:14px; font-weight:500; padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+
+.grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap:16px}
+.card{margin:0; min-width:0}
+.card .frame{background:var(--tile); border:1px solid var(--line); border-radius:10px; aspect-ratio:1; padding:14px}
+.card figcaption{display:flex; justify-content:space-between; gap:8px; padding:10px 2px 0; font-size:14px}
+.card figcaption b{font-weight:600}
+.card figcaption span{color:var(--muted)}
+
+.about{display:grid; grid-template-columns:1fr 1fr; gap:40px}
+.about > *{min-width:0}
+.about p{color:var(--muted); max-width:60ch; margin:12px 0 0}
+.about h2{font-size:clamp(1.5rem, 3.5vw, 2rem)}
+.what{display:grid; gap:12px}
+.what div{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px}
+.what h3{font-size:1.05rem; margin-bottom:4px}
+.what p{margin:0; font-size:14.5px}
+
+footer{border-top:1px solid var(--line); margin-top:32px; padding-block:24px 40px; color:var(--muted); font-size:14px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+
+@media (max-width:760px){
+  .hero,.about{grid-template-columns:1fr}
+  .hero-art{max-width:320px}
+}
+@media (prefers-reduced-motion: no-preference){
+  .btn,.filters button{transition:transform .15s ease}
+  .btn:hover,.filters button:hover{transform:translateY(-2px)}
+}
+</style>
+
+<style>html{color-scheme:light dark}body{margin:0}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="mark">JSR</div>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Illustrator and vector artist · Kerala, India</div>
+      <h1>Jishnu <span>S Raj</span></h1>
+      <p>Clean line art for coloring pages, expressive stickman characters, and simple flat icons that scale without losing their edges.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See the work</a>
+        <a class="btn ghost" href="#about">About me</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg class="art" viewBox="0 0 200 200">
+        <path d="M100 170 L40 105 L48 40 L85 72 L115 72 L152 40 L160 105 Z"/>
+        <path class="thin" d="M55 60 L72 80 M145 60 L128 80 M40 105 L70 125 L100 150 M160 105 L130 125 L100 150"/>
+        <circle class="fi" cx="78" cy="104" r="5"/><circle class="fi" cx="122" cy="104" r="5"/>
+        <path class="fa" d="M92 138 L108 138 L100 150 Z"/>
+      </svg>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="sec-head">
+      <h2>Selected work</h2>
+      <div class="filters" role="group" aria-label="Filter work by category">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="coloring" aria-pressed="false">Coloring pages</button>
+        <button type="button" data-filter="stickman" aria-pressed="false">Stickman</button>
+        <button type="button" data-filter="icons" aria-pressed="false">Icons and vectors</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+      <figure class="card" data-cat="coloring">
+        <div class="frame"><svg class="art" viewBox="0 0 200 200" role="img" aria-label="Line art of a fox face">
+          <path d="M100 170 L40 105 L48 40 L85 72 L115 72 L152 40 L160 105 Z"/>
+          <path class="thin" d="M55 60 L72 80 M145 60 L128 80 M40 105 L70 125 L100 150 M160 105 L130 125 L100 150"/>
+          <circle class="fi" cx="78" cy="104" r="5"/><circle class="fi" cx="122" cy="104" r="5"/>
+          <path d="M92 138 L108 138 L100 150 Z"/>
+        </svg></div>
+        <figcaption><b>Fox</b><span>Coloring page</span></figcaption>
+      </figure>
+
+      <figure class="card" data-cat="coloring">
+        <div class="frame"><svg class="art" viewBox="0 0 200 200" role="img" aria-label="Line art of an owl">
+          <ellipse cx="100" cy="112" rx="55" ry="68"/>
+          <path d="M60 52 L72 76 M140 52 L128 76"/>
+          <circle cx="78" cy="92" r="18"/><circle cx="122" cy="92" r="18"/>
+          <circle class="fi" cx="78" cy="92" r="6"/><circle class="fi" cx="122" cy="92" r="6"/>
+          <path d="M92 110 L108 110 L100 126 Z"/>
+          <path class="thin" d="M72 136 q14 10 28 0 q14 10 28 0 M72 154 q14 10 28 0 q14 10 28 0"/>
+          <path d="M84 180 v8 M116 180 v8"/>
+        </svg></div>
+        <figcaption><b>Owl</b><span>Coloring page</span></figcaption>
+      </figure>
+
+      <figure class="card" data-cat="coloring">
+        <div class="frame"><svg class="art" viewBox="0 0 200 200" role="img" aria-label="Line art of a cat face">
+          <circle cx="100" cy="112" r="58"/>
+          <path d="M52 82 L48 30 L88 58 M148 82 L152 30 L112 58"/>
+          <ellipse class="fi" cx="78" cy="106" rx="5" ry="8"/><ellipse class="fi" cx="122" cy="106" rx="5" ry="8"/>
+          <path d="M94 122 L106 122 L100 130 Z"/>
+          <path class="thin" d="M100 130 v6 q-8 8 -16 0 M100 136 q8 8 16 0 M30 118 L66 124 M30 136 L66 132 M170 118 L134 124 M170 136 L134 132"/>
+        </svg></div>
+        <figcaption><b>Cat</b><span>Coloring page</span></figcaption>
+      </figure>
+
+      <figure class="card" data-cat="stickman">
+        <div class="frame"><svg class="art" viewBox="0 0 200 200" role="img" aria-label="Stickman running">
+          <circle cx="112" cy="48" r="14"/>
+          <path d="M108 64 L98 115 M104 80 L132 92 L150 78 M104 80 L78 94 L62 84 M98 115 L128 140 L124 170 M98 115 L74 142 L50 138"/>
+          <path class="thin" d="M30 182 H170 M30 100 H48 M24 118 H46"/>
+        </svg></div>
+        <figcaption><b>Run cycle pose</b><span>Stickman</span></figcaption>
+      </figure>
+
+      <figure class="card" data-cat="stickman">
+        <div class="frame"><svg class="art" viewBox="0 0 200 200" role="img" aria-label="Stickman with a lightbulb idea">
+          <circle cx="100" cy="94" r="14"/>
+          <path d="M100 108 V152 M100 122 L74 138 M100 122 L124 104 L130 86 M100 152 L82 184 M100 152 L118 184"/>
+          <circle class="fa" cx="136" cy="50" r="16"/>
+          <path class="thin" d="M130 68 h12 M132 74 h8 M136 24 v-8 M158 34 l6 -6 M164 52 h8 M114 34 l-6 -6"/>
+        </svg></div>
+        <figcaption><b>The idea</b><span>Stickman</span></figcaption>
+      </figure>
+
+      <figure class="card" data-cat="stickman">
+        <div class="frame"><svg class="art" viewBox="0 0 200 200" role="img" aria-label="Stickman waving hello">
+          <circle cx="100" cy="76" r="14"/>
+          <path d="M100 90 V142 M100 106 L72 128 M100 106 L130 84 L144 62 M100 142 L82 184 M100 142 L118 184"/>
+          <path class="thin" d="M154 50 q10 8 4 20 M164 44 q14 12 6 30"/>
+          <circle class="fa" cx="146" cy="58" r="6"/>
+        </svg></div>
+        <figcaption><b>Hello</b><span>Stickman</span></figcaption>
+      </figure>
+
+      <figure class="card" data-cat="icons">
+        <div class="frame"><svg class="art" viewBox="0 0 200 200" role="img" aria-label="Flat icon set: star, heart, cloud, sun">
+          <polygon class="fa" points="60,26 68,48 92,48 73,62 80,84 60,70 40,84 47,62 28,48 52,48"/>
+          <path class="fi" d="M140 84 C108 62 116 38 134 42 C138 43 140 46 140 48 C140 46 142 43 146 42 C164 38 172 62 140 84 Z"/>
+          <path class="f1" d="M36 166 a14 14 0 0 1 4 -27 a20 20 0 0 1 38 -4 a16 16 0 0 1 4 31 Z"/>
+          <circle class="fa" cx="140" cy="148" r="13"/>
+          <path class="thin" d="M140 122 v-6 M140 174 v6 M114 148 h-6 M166 148 h6 M122 130 l-4 -4 M158 130 l4 -4 M122 166 l-4 4 M158 166 l4 4"/>
+        </svg></div>
+        <figcaption><b>Flat icon set</b><span>Icons</span></figcaption>
+      </figure>
+
+      <figure class="card" data-cat="icons">
+        <div class="frame"><svg class="art" viewBox="0 0 200 200" role="img" aria-label="Line icon set: chat, camera, gear, lightbulb">
+          <path d="M34 32 h56 a8 8 0 0 1 8 8 v28 a8 8 0 0 1 -8 8 h-30 l-14 12 v-12 h-12 a8 8 0 0 1 -8 -8 v-28 a8 8 0 0 1 8 -8 z"/>
+          <rect x="108" y="46" width="62" height="42" rx="8"/><circle cx="139" cy="67" r="11"/><path d="M122 46 l4 -8 h26 l4 8"/>
+          <circle cx="62" cy="146" r="14"/><circle cx="62" cy="146" r="5"/><circle class="thin" cx="62" cy="146" r="26" stroke-dasharray="6 7"/>
+          <circle cx="140" cy="140" r="18"/><path d="M132 162 h16 M135 170 h10"/><path class="thin" d="M140 140 v-8"/>
+        </svg></div>
+        <figcaption><b>Line icon set</b><span>Icons</span></figcaption>
+      </figure>
+
+      <figure class="card" data-cat="icons">
+        <div class="frame" style="padding:0; overflow:hidden"><svg class="art" viewBox="0 0 200 200" role="img" aria-label="Flat landscape with mountains and sun">
+          <rect class="fs" width="200" height="200"/>
+          <circle class="fa" cx="150" cy="56" r="18"/>
+          <polygon class="f1" points="0,150 50,80 90,130 125,95 200,160 200,200 0,200"/>
+          <polygon class="f2" points="0,172 60,132 120,166 200,142 200,200 0,200"/>
+        </svg></div>
+        <figcaption><b>Flat landscape</b><span>Vector scene</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div>
+      <h2>About</h2>
+      <p>I'm Jishnu S Raj, an illustrator and BTech computer science student from Kerala, India. I draw clean, bold line art that is easy to color, and simple characters and icons that stay sharp at any size.</p>
+      <p>I'm also putting together an animals coloring book for Amazon KDP, so a lot of my line work is made with print in mind.</p>
+    </div>
+    <div class="what">
+      <div><h3>Coloring page line art</h3><p>Even stroke weight, closed shapes, and open areas that are comfortable to color.</p></div>
+      <div><h3>Stickman characters</h3><p>Expressive poses and short scenes with a consistent, readable style.</p></div>
+      <div><h3>Icons and flat vectors</h3><p>Simple shapes on a tight palette, built as vectors so they scale cleanly.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Jishnu S Raj</span>
+    <span>Portfolio samples</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var buttons = document.querySelectorAll('.filters button');
+  var cards = document.querySelectorAll('#grid .card');
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.getAttribute('data-filter');
+      buttons.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      cards.forEach(function(c){ c.hidden = !(f === 'all' || c.getAttribute('data-cat') === f); });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
